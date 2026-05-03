@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>We-Students | Plateforme éducative & carrière</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER & NAV */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background-color: rgba(255, 255, 255, 0.96);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #475569;
+            display: block;
+            letter-spacing: normal;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #1e293b;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(120deg, #eef2ff 0%, #ffffff 100%);
+            padding: 3.5rem 0 4rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .hero-text {
+            flex: 1;
+            min-width: 260px;
+        }
+        .hero-text h2 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #1e293b, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            margin: 1rem 0 1.8rem;
+            color: #334155;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #2563eb;
+            color: #2563eb;
+        }
+        .btn-outline:hover {
+            background: #eff6ff;
+        }
+
+        /* section cards */
+        section {
+            padding: 4rem 0;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: #2563eb;
+            border-radius: 4px;
+        }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            padding: 1.5rem;
+            transition: all 0.25s;
+            border: 1px solid #eef2ff;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+        .card-icon {
+            font-size: 2.5rem;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .card p {
+            color: #475569;
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+        }
+        .badge {
+            background: #eef2ff;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2563eb;
+            align-self: flex-start;
+            margin-bottom: 12px;
+        }
+        .download-link, .card-link {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2563eb;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .download-link i, .card-link i {
+            font-size: 0.8rem;
+            transition: transform 0.2s;
+        }
+        .download-link:hover i, .card-link:hover i {
+            transform: translateX(4px);
+        }
+        hr {
+            margin: 1rem 0;
+            border-color: #e2e8f0;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+        .social i {
+            font-size: 1.5rem;
+            margin: 0 8px;
+            color: #94a3b8;
+            transition: 0.2s;
+        }
+        .social i:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: row;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: white;
+                padding: 1rem 0;
+                gap: 1rem;
+                text-align: center;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 0 1.5rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+            .btn-group .btn {
+                padding: 8px 18px;
+            }
+        }
+
+        /* resume / bourse specific */
+        .inline-list {
+            margin: 10px 0;
+            padding-left: 1rem;
+        }
+        .inline-list li {
+            margin-bottom: 8px;
+            list-style-type: none;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .inline-list li i {
+            color: #2563eb;
+            width: 20px;
+        }
+        .font-mono {
+            font-size: 0.9rem;
+        }
+        button.download-item {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2563eb;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>We-Students</h1>
+                <span>Réussite & opportunités</span>
+            </div>
+            <div class="menu-icon" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#epreuves">Épreuves & corrigés</a></li>
+                <li><a href="#cours">Cours & résumés</a></li>
+                <li><a href="#bourses">Bourses</a></li>
+                <li><a href="#emplois">Emplois</a></li>
+                <li><a href="#formations">Formations</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h2>Boostez votre avenir académique & professionnel</h2>
+                <p>Téléchargez des sujets d'examen, résumés, suivez des formations et saisissez des opportunités de bourses et d'emploi.</p>
+                <div class="btn-group">
+                    <a href="#epreuves" class="btn btn-primary"><i class="fas fa-download"></i> Explorer ressources</a>
+                    <a href="#formations" class="btn btn-outline"><i class="fas fa-laptop-code"></i> Formations en ligne</a>
+                </div>
+            </div>
+            <div style="flex:0.8; min-width:200px; text-align:center;">
+                <i class="fas fa-graduation-cap" style="font-size: 9rem; color:#2563eb20; color:#2563eb30;"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Épreuves & corrigés -->
+    <section id="epreuves">
+        <div class="container">
+            <h2 class="section-title">📚 Épreuves & corrigés</h2>
+            <div class="grid-cards" id="epreuveContainer"></div>
+        </div>
+    </section>
+
+    <!-- Cours & Résumés -->
+    <section id="cours" style="background: #f1f5f9;">
+        <div class="container">
+            <h2 class="section-title">📖 Cours & résumés</h2>
+            <div class="grid-cards" id="coursContainer"></div>
+        </div>
+    </section>
+
+    <!-- Bourses & Opportunités -->
+    <section id="bourses">
+        <div class="container">
+            <h2 class="section-title">🎓 Bourses & aides financières</h2>
+            <div class="grid-cards" id="bourseContainer"></div>
+        </div>
+    </section>
+
+    <!-- Offres d'emploi -->
+    <section id="emplois" style="background: #f1f5f9;">
+        <div class="container">
+            <h2 class="section-title">💼 Opportunités d'emploi</h2>
+            <div class="grid-cards" id="emploiContainer"></div>
+        </div>
+    </section>
+
+    <!-- Formations en ligne -->
+    <section id="formations">
+        <div class="container">
+            <h2 class="section-title">🚀 Formations en ligne</h2>
+            <div class="grid-cards" id="formationContainer"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <p>© 2025 We-Students — Tous droits réservés. Plateforme étudiante dédiée à la réussite.</p>
+        <div class="social">
+            <i class="fab fa-linkedin"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-instagram"></i>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Données simulées - ressources téléchargeables et opportunités
+    const epreuvesData = [
+        { id: 1, titre: "Mathématiques - Bac S 2023", type: "Sujet + corrigé", taille: "2.4 Mo", url: "#" },
+        { id: 2, titre: "Physique Chimie - Licence 1", type: "Épreuve + correction détaillée", taille: "1.8 Mo", url: "#" },
+        { id: 3, titre: "Algorithmique - Concours info", type: "Corrigé inclus", taille: "1.2 Mo", url: "#" }
+    ];
+    const coursData = [
+        { id: 1, titre: "Résumé - Thermodynamique", description: "Fiches récapitulatives avec formules clés", url: "#" },
+        { id: 2, titre: "Cours complet - JavaScript moderne", description: "72 pages + exemples", url: "#" },
+        { id: 3, titre: "Résumé - Économie générale", description: "Les concepts fondamentaux pour réviser", url: "#" }
+    ];
+    const boursesData = [
+        { id: 1, titre: "Bourse Eiffel Excellence", pays: "France", montant: "Jusqu'à 1500€/mois", deadline: "15/01/2026", url: "#" },
+        { id: 2, titre: "Programme Mastercard Scholars", pays: "Afrique", avantages: "Frais + logement", deadline: "30/04/2025", url: "#" },
+        { id: 3, titre: "Bourse Erasmus+ Mobilité", pays: "Europe", montant: "Subvention 500€/mois", deadline: "10/03/2025", url: "#" }
+    ];
+    const emploisData = [
+        { id: 1, titre: "Stage Développeur Full Stack", entreprise: "TechCorp", localisation: "Remote/Paris", type: "Stage rémunéré", url: "#" },
+        { id: 2, titre: "Alternance Data Analyst", entreprise: "DataVision", localisation: "Lyon", type: "Contrat pro", url: "#" },
+        { id: 3, titre: "Job étudiant - Community Manager", entreprise: "Startup Édu", localisation: "Télétravail", type: "Flexible", url: "#" }
+    ];
+    const formationsData = [
+        { id: 1, titre: "Maîtrisez l'IA avec Python", plateforme: "Cours en ligne", duree: "6 semaines", certification: "Certificat inclus", url: "#" },
+        { id: 2, titre: "Préparation TOEIC intensif", plateforme: "We-Students Lab", duree: "4 semaines", prix: "Gratuit", url: "#" },
+        { id: 3, titre: "UI/UX Design - Projet Portfolio", plateforme: "DesignHub", duree: "8h de contenu", prix: "Certificat", url: "#" }
+    ];
+
+    // Fonction générique pour afficher les cartes
+    function renderCards(containerId, dataArray, renderFunction) {
+        const container = document.getElementById(containerId);
+        if(!container) return;
+        container.innerHTML = '';
+        dataArray.forEach(item => {
+            const card = renderFunction(item);
+            container.appendChild(card);
+        });
+    }
+
+    // Épreuves & corrigés card
+    function renderEpreuveCard(item) {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+            <div class="card-icon"><i class="fas fa-file-pdf"></i></div>
+            <div class="badge">📄 Téléchargement</div>
+            <h3>${escapeHtml(item.titre)}</h3>
+            <p>${escapeHtml(item.type)} • ${escapeHtml(item.taille)}</p>
+            <button class="download-link download-btn" data-titre="${escapeHtml(item.titre)}" style="background:none; border:none; cursor:pointer; font-weight:600; color:#2563eb;"><i class="fas fa-download"></i> Télécharger épreuve</button>
+        `;
+        const btn = div.querySelector('.download-btn');
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            triggerDownload(item.titre, 'PDF');
+        });
+        return div;
+    }
+
+    // Cours & résumés
+    function renderCoursCard(item) {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+            <div class="card-icon"><i class="fas fa-book-open"></i></div>
+            <div class="badge">📘 Résumé / Cours</div>
+            <h3>${escapeHtml(item.titre)}</h3>
+            <p>${escapeHtml(item.description)}</p>
+            <button class="download-link download-cours" data-titre="${escapeHtml(item.titre)}" style="background:none; border:none;"><i class="fas fa-download"></i> Télécharger</button>
+        `;
+        const btn = div.querySelector('.download-cours');
+        btn.addEventListener('click', () => triggerDownload(item.titre, 'DOCUMENT'));
+        return div;
+    }
+
+    // Bourses
+    function renderBourseCard(item) {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+            <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="badge">💰 Bourse</div>
+            <h3>${escapeHtml(item.titre)}</h3>
+            <ul class="inline-list">
+                <li><i class="fas fa-map-marker-alt"></i> ${escapeHtml(item.pays)}</li>
+                <li><i class="fas fa-euro-sign"></i> ${escapeHtml(item.montant || item.avantages)}</li>
+                <li><i class="far fa-calendar-alt"></i> Date limite : ${escapeHtml(item.deadline)}</li>
+            </ul>
+            <a href="${item.url}" class="card-link" target="_blank">Postuler <i class="fas fa-arrow-right"></i></a>
+        `;
+        return div;
+    }
+
+    // Emplois
+    function renderEmploiCard(item) {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+            <div class="card-icon"><i class="fas fa-briefcase"></i></div>
+            <div class="badge">💼 Stage / Job</div>
+            <h3>${escapeHtml(item.titre)}</h3>
+            <ul class="inline-list">
+                <li><i class="fas fa-building"></i> ${escapeHtml(item.entreprise)}</li>
+                <li><i class="fas fa-location-dot"></i> ${escapeHtml(item.localisation)}</li>
+                <li><i class="fas fa-clock"></i> ${escapeHtml(item.type)}</li>
+            </ul>
+            <a href="${item.url}" class="card-link" target="_blank">Postuler <i class="fas fa-arrow-right"></i></a>
+        `;
+        return div;
+    }
+
+    // Formations
+    function renderFormationCard(item) {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+            <div class="card-icon"><i class="fas fa-chalkboard-user"></i></div>
+            <div class="badge">🎓 e-Learning</div>
+            <h3>${escapeHtml(item.titre)}</h3>
+            <ul class="inline-list">
+                <li><i class="fas fa-globe"></i> ${escapeHtml(item.plateforme)}</li>
+                <li><i class="fas fa-hourglass-half"></i> ${escapeHtml(item.duree)}</li>
+                <li><i class="fas fa-certificate"></i> ${escapeHtml(item.certification || item.prix)}</li>
+            </ul>
+            <a href="${item.url}" class="card-link" target="_blank">S'inscrire <i class="fas fa-arrow-right"></i></a>
+        `;
+        return div;
+    }
+
+    // helper pour éviter XSS
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Simulation téléchargement
+    function triggerDownload(title, type) {
+        // Simule un téléchargement avec un message élégant (toast)
+        showToast(`📥 Téléchargement de "${title}" (${type}) lancé.`);
+        // Dans une vraie application, on pointerait vers un fichier réel, ici simulation
+        // On peut créer un lien factice pour démo 
+        console.log(`Téléchargement simulé : ${title} - ${type}`);
+    }
+
+    // Système de notification simple
+    function showToast(message) {
+        let toast = document.querySelector('.custom-toast');
+        if(toast) toast.remove();
+        const div = document.createElement('div');
+        div.className = 'custom-toast';
+        div.innerHTML = `<i class="fas fa-circle-info"></i> ${message}`;
+        div.style.position = 'fixed';
+        div.style.bottom = '25px';
+        div.style.left = '50%';
+        div.style.transform = 'translateX(-50%)';
+        div.style.backgroundColor = '#1e293b';
+        div.style.color = 'white';
+        div.style.padding = '12px 24px';
+        div.style.borderRadius = '48px';
+        div.style.fontSize = '0.9rem';
+        div.style.fontWeight = '500';
+        div.style.zIndex = '1000';
+        div.style.boxShadow = '0 10px 25px -5px rgba(0,0,0,0.2)';
+        div.style.backdropFilter = 'blur(4px)';
+        div.style.whiteSpace = 'nowrap';
+        div.style.fontFamily = 'Inter, sans-serif';
+        document.body.appendChild(div);
+        setTimeout(() => {
+            div.style.opacity = '0';
+            setTimeout(() => div.remove(), 400);
+        }, 2800);
+    }
+
+    // améliore le comportement des liens externes (pour les postulations, on simule un message si href="#")
+    function enhanceExternalLinks() {
+        const allLinks = document.querySelectorAll('.card-link');
+        allLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if(href === '#' || href === ''){
+                    e.preventDefault();
+                    showToast("🔗 Lien d'inscription / candidature bientôt disponible !");
+                }
+            });
+        });
+        // Les boutons download sont déjà gérés séparément
+        const downloadButtons = document.querySelectorAll('.download-link');
+        downloadButtons.forEach(btn => {
+            if(!btn.hasAttribute('data-listener')){
+                btn.setAttribute('data-listener','true');
+                // gestion supplémentaire évite doublon mais déjà fait
+            }
+        });
+    }
+
+    // Menu responsive
+    function initMobileMenu() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if(menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+            // Close when click on nav link
+            const links = navLinks.querySelectorAll('a');
+            links.forEach(l => {
+                l.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+    }
+
+    // Rendu complet après chargement
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCards('epreuveContainer', epreuvesData, renderEpreuveCard);
+        renderCards('coursContainer', coursData, renderCoursCard);
+        renderCards('bourseContainer', boursesData, renderBourseCard);
+        renderCards('emploiContainer', emploisData, renderEmploiCard);
+        renderCards('formationContainer', formationsData, renderFormationCard);
+
+        // On réattache dynamiquement après rendu les gestionnaires pour les cartes cours/epreuves (déjà fait dans render mais sécurité)
+        const allDownloadBtns = document.querySelectorAll('.download-btn, .download-cours');
+        allDownloadBtns.forEach(btn => {
+            // éviter multiples
+            if(btn.getAttribute('data-listener-download')) return;
+            btn.setAttribute('data-listener-download', 'true');
+            btn.addEventListener('click', (e) => {
+                const titre = btn.getAttribute('data-titre') || "document";
+                triggerDownload(titre, 'ressource');
+            });
+        });
+        
+        enhanceExternalLinks();
+        initMobileMenu();
+
+        // améliorer les ancres smooth
+        document.querySelectorAll('.nav-links a, .btn-group a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const hash = this.getAttribute('href');
+                if(hash && hash.startsWith('#')) {
+                    const targetId = hash.substring(1);
+                    const targetElem = document.getElementById(targetId);
+                    if(targetElem) {
+                        e.preventDefault();
+                        targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
